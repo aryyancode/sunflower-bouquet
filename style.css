@@ -398,6 +398,6 @@ body {
 /* Desktop message spacing fix */
 @media (min-width: 601px) {
     .scene.finished #bouquet-stage {
-        transform: translateY(-5dvh) scale(0.90);
+        transform: translateY(-7dvh) scale(0.90);
     }
 }
