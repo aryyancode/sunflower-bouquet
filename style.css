@@ -394,3 +394,10 @@ body {
         font-size: 20px;
     }
 }
+
+/* Desktop message spacing fix */
+@media (min-width: 601px) {
+    .scene.finished #bouquet-stage {
+        transform: translateY(-5dvh) scale(0.90);
+    }
+}
