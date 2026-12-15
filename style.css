@@ -386,7 +386,7 @@ body {
     }
 
     #message h1 br {
-        display: none;
+        display: initial;
     }
 
     #message .message-heart {
