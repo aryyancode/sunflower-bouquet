@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Sunshine For You</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <main class="scene">
+
+        <div id="bouquet-stage">
+
+            <!-- 3D newspaper behind the flowers -->
+
+            <div id="paper3d-back"></div>
+
+            <!-- SVG flower arrangement -->
+
+            <svg id="bouquet"
+                 viewBox="0 0 800 900"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <defs id="definitions"></defs>
+
+                <g id="shadow"></g>
+
+                <g id="back-paper"></g>
+
+                <g id="back-ribbon"></g>
+
+                <g id="stems"></g>
+
+                <g id="foliage"></g>
+
+                <g id="eucalyptus"></g>
+
+                <g id="dried-flowers"></g>
+
+                <g id="daisies-back"></g>
+
+                <g id="sunflower"></g>
+
+                <g id="daisies-front"></g>
+
+                <g id="front-paper"></g>
+
+                <g id="paper-folds"></g>
+
+                <g id="ribbon"></g>
+
+            </svg>
+
+            <!-- Front newspaper wrapping -->
+
+            <div id="paper3d-front"></div>
+
+            <!-- Satin ribbon -->
+
+            <svg id="ribbon-overlay"
+                 viewBox="0 0 800 900"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <g id="ribbon-top"></g>
+
+            </svg>
+
+        </div>
+
+        <!-- Final message -->
+
+        <div id="message">
+
+            <h1>
+                I couldn't make real flowers last forever,<br>so I coded you some that would.
+            </h1>
+
+            <span class="message-heart">♡</span>
+
+        </div>
+
+    </main>
+
+    <!-- Three.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+    <!-- Project scripts -->
+
+    <script src="newspaper.js"></script>
+
+    <script src="flowers.js"></script>
+
+    <script src="bouquet.js"></script>
+
+    <script src="paper3d.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

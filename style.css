@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+/* 1. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #faf5eb;
+    --message-color: #8b704d;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* 2. BACKGROUND */
+
+body {
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        #fffdf7 0%,
+        #fff9e9 45%,
+        #f5e8cf 100%
+    );
+}
+
+/* 3. MAIN SCENE */
+
+.scene {
+    position: relative;
+
+    width: 100%;
+    max-width: 800px;
+    min-width: 0;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    isolation: isolate;
+    overflow: visible;
+}
+
+/* 4. BOUQUET STAGE */
+
+#bouquet-stage {
+    position: relative;
+
+    width: min(100%, 72.88dvh);
+    aspect-ratio: 8 / 9;
+
+    flex-shrink: 0;
+    margin-inline: auto;
+
+    isolation: isolate;
+    overflow: visible;
+
+    transform-origin: center center;
+
+    transition: transform 1.4s
+        cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Create space for the final message */
+
+.scene.finished #bouquet-stage {
+    transform: translateY(-3.5dvh) scale(0.90);
+}
+
+/* 5. SVG RENDERING LAYERS */
+
+#bouquet-stage > svg {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    overflow: visible;
+
+    shape-rendering: geometricPrecision;
+}
+
+/* 6. EXTENDED 3D RENDERING LAYERS */
+
+#paper3d-back,
+#paper3d-front {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 300%;
+    height: 300%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* 7. LAYER ORDER */
+
+#paper3d-back {
+    z-index: 1;
+}
+
+#bouquet {
+    z-index: 2;
+}
+
+#paper3d-front {
+    z-index: 3;
+}
+
+#ribbon-overlay {
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* 8. WEBGL CANVASES */
+
+#paper3d-back canvas,
+#paper3d-front canvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background: transparent;
+}
+
+/* 9. FINAL MESSAGE */
+
+#message {
+    position: absolute;
+
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+
+    z-index: 20;
+
+    opacity: 0;
+    visibility: hidden;
+
+    text-align: center;
+
+    pointer-events: none;
+}
+
+#message h1 {
+    font-family: "Dancing Script",
+        "Snell Roundhand", cursive;
+
+    font-size: clamp(24px, 4.5vw, 42px);
+    font-weight: 600;
+
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+
+    color: var(--message-color);
+
+    text-shadow:
+        0 2px 12px rgba(139, 112, 77, 0.10);
+}
+
+#message .message-heart {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 24px;
+    line-height: 1;
+
+    color: #c59a58;
+}
+
+/* 10. MESSAGE POP-UP ANIMATION */
+
+#message.visible {
+    visibility: visible;
+    opacity: 1;
+
+    animation: messagePop 1.4s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+#message.visible .message-heart {
+    animation: heartPop 0.9s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        0.7s both;
+}
+
+@keyframes messagePop {
+
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.85);
+        filter: blur(5px);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.035);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes heartPop {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 11. MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .scene {
+        padding: 12px;
+    }
+
+    #bouquet-stage {
+        width: min(100%, 67.55dvh);
+    }
+
+    .scene.finished #bouquet-stage {
+        transform: translateY(-3dvh) scale(0.94);
+    }
+
+    #message {
+        bottom: -18px;
+        left: 10px;
+        right: 10px;
+    }
+
+    #message h1 {
+        font-size: clamp(23px, 6.5vw, 34px);
+    }
+
+    #message .message-heart {
+        font-size: 21px;
+    }
+}
+
+/* 12. REALISTIC DYNAMIC SHADOWS */
+
+/* Back newspaper */
+
+#paper3d-back {
+    filter: drop-shadow(
+        8px 14px 12px rgba(85, 60, 30, 0.18)
+    );
+}
+
+
+/* Individual flower shadows */
+
+.flower-animation-wrapper {
+    filter: drop-shadow(
+        3px 5px 3px rgba(45, 35, 15, 0.16)
+    );
+}
+
+
+/* Main sunflower depth */
+
+#sunflower {
+    filter: drop-shadow(
+        4px 7px 5px rgba(65, 45, 15, 0.18)
+    );
+}
+
+
+/* Front newspaper overlapping shadow */
+
+#paper3d-front {
+    filter: drop-shadow(
+        3px 6px 5px rgba(65, 45, 25, 0.22)
+    );
+}
+
+
+/* Satin ribbon depth */
+
+#ribbon-overlay {
+    filter: drop-shadow(
+        2px 4px 3px rgba(25, 20, 15, 0.20)
+    );
+}
+
+
+/* Overall bouquet shadow */
+
+#bouquet-stage {
+    filter: drop-shadow(
+        10px 18px 20px rgba(90, 65, 35, 0.12)
+    );
+}
+
+
+/* Final message shadow */
+
+#message h1 {
+    text-shadow:
+        0 2px 3px rgba(139, 112, 77, 0.15),
+        0 4px 10px rgba(139, 112, 77, 0.08);
+}
+
+#message .message-heart {
+    filter: drop-shadow(
+        0 3px 4px rgba(197, 154, 88, 0.20)
+    );
+}
+
+/* 14. PREVENT INITIAL BOUQUET FLASH */
+
+#bouquet-stage {
+    visibility: hidden;
+}
+
+#bouquet-stage.ready {
+    visibility: visible;
+}
+
+/* MOBILE MESSAGE OVERLAP FIX */
+
+@media (max-width: 600px) {
+
+    .scene.finished #bouquet-stage {
+        transform: translateY(-5dvh) scale(0.90);
+    }
+
+    #message {
+        bottom: auto;
+        top: 94%;
+
+        left: 15px;
+        right: 15px;
+
+        margin-top: 0;
+    }
+
+    #message h1 {
+        font-size: clamp(19px, 5.2vw, 28px);
+        line-height: 1.35;
+    }
+
+    #message h1 br {
+        display: none;
+    }
+
+    #message .message-heart {
+        margin-top: 8px;
+        font-size: 20px;
+    }
+}
